@@ -35,6 +35,7 @@ class Player {
         if (!this.#domElement) return;
 
         this.#domElement.addEventListener('click', () => {
+            console.log('Requesting pointer lock');
             this.#domElement.requestPointerLock();
         });
 
@@ -43,7 +44,6 @@ class Player {
 
             this.#yaw -= e.movementX * this.#sensitivity;
             this.#pitch -= e.movementY * this.#sensitivity;
-
             const pitchLimit = Math.PI / 2 - 0.05;
             this.#pitch = Math.max(-pitchLimit, Math.min(pitchLimit, this.#pitch));
         });

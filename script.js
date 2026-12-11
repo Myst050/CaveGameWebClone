@@ -16,7 +16,10 @@ const forward = new THREE.Vector3();
 const level = new Level(10, 10);
 level.generateLevel(scene);
 
-const player = new Player(new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000));
+const player = new Player(
+  new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000),
+  renderer.domElement
+);
 const camera = player.getCamera();
 camera.position.set(0, 1.6, 5);
 scene.add(camera);
