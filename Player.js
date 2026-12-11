@@ -50,6 +50,9 @@ class Player {
     }
 
     update() {
+        this.#camera.rotation.x = this.#pitch;
+        this.#camera.rotation.y = this.#yaw;
+
         this.#camera.getWorldDirection(this.#forward);
         this.#forward.y = 0;
         this.#forward.normalize();
