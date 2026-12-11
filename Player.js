@@ -3,6 +3,7 @@ import KeyListener from './KeyListener.js';
 
 class Player {
     #camera;
+    #domElement;
     #speed
     #sensitivity
 
@@ -15,8 +16,9 @@ class Player {
 
     #Key;
 
-    constructor(camera, speed = 0.1, sensitivity = 0.002) {
+    constructor(camera, domElement, speed = 0.1, sensitivity = 0.002) {
         this.#camera = camera;
+        this.#domElement = domElement;
         this.#speed = speed;
         this.#sensitivity = sensitivity;
 
@@ -24,6 +26,27 @@ class Player {
         this.#forward = new THREE.Vector3();
         this.#up = new THREE.Vector3(0, 1, 0);
         this.#right = new THREE.Vector3();
+
+        this.#initMouseControls();
+        this.#camera.rotation.order = 'YXZ';
+    }
+
+    #initMouseControls() {
+        if (!this.#domElement) return;
+
+        this.#domElement.addEventListener('click', () => {
+            this.#domElement.requestPointerLock();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (document.pointerLockElement !== this.#domElement) return;
+
+            this.#yaw -= e.movementX * this.#sensitivity;
+            this.#pitch -= e.movementY * this.#sensitivity;
+
+            const pitchLimit = Math.PI / 2 - 0.05;
+            this.#pitch = Math.max(-pitchLimit, Math.min(pitchLimit, this.#pitch));
+        });
     }
 
     update() {
